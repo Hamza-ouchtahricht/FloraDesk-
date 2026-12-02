@@ -1,3 +1,10 @@
+ export const total = document.querySelector("#total");
+ 
+ 
+ 
+ 
+ 
+ 
  export function create_cards(plant){
    
     const card = document.createElement("div");
