@@ -4,6 +4,11 @@ import {loop_cards} from "./render.js"
 import {add_to_plants} from "./state.js" // knakhzno dik data f tablue plants li drna 
 import {get_plants} from "./state.js" //kanjiboha kola mra bghina nkhdmo biha 
 import {total} from "./render.js" 
+import {quantite} from "./render.js"
+import {clacule} from "./render.js"
+import{total_actif} from "./render.js"
+
+
 
 
 
@@ -29,9 +34,8 @@ async function try_ () {
         //     let sali = price * quantite;
         //     console.log(sali);
         // } 
-        
-       let valur = data_.reduce((sum,product) => sum+ Number(product.price * product.quantity),0);
-       total.textContent = `${valur}DH`;
+       clacule(data_); // fnnction li drtha f render.js kathsb liya total w hta quantity 
+
      
         
     }

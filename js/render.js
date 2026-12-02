@@ -1,4 +1,6 @@
  export const total = document.querySelector("#total");
+ export const quantite = document.querySelector("#quantite");
+ export const total_actif = document.querySelector("#total_actif");
  
  
  
@@ -58,6 +60,20 @@ export function loop_cards(plants){
     
 }
 
+export function clacule (plants){
+      let capital = plants.reduce((sum,product) => sum + Number(product.price * product.quantity),0);
+       total.textContent = `${capital}DH`;
+       let quantite_total = plants.reduce((sum,product) => sum + Number(product.quantity),0);
+       console.log(quantite_total);
+       quantite.textContent = `${quantite_total} unites`;
+      const val = plants.filter((plan)=> plan.quantity>0);
+       total_actif.textContent = `${val.length} especes`;
+
+      console.log(val.length);
+       // hna ba9i khasni hsb nbtat li 3ndi ila kant fquantity dyalha zero kahsni manhsbhach 
+
+        
+}
 
 // had function lwla cadir create element l kola wahd ka objet hit array lkbria fiha bzf dyal les object 
 // mn b3d ndir wahd for of li ghadi dir loop 3la dik data kamla w tb93liha had create_cards 
