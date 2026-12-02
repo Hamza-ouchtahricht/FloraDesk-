@@ -10,8 +10,8 @@
     <script type="module" src="js/main.js"></script>
     <script type="module" src="js/render.js"></script>
 </head>
-<body class="bg-green-100">
-    <header class="flex justify-between bg-green-100/40  shadow-sm py-4 px-4 items-center">
+<body class="bg-[#EBF3EC]">
+    <header class="flex justify-between   shadow-sm py-4 px-4 items-center">
         <div class="titre flex">
         <img src="/assets/images/logo.png" alt="logo" class="w-12 h-12">
         <div>
@@ -31,22 +31,28 @@
 <section class="flex justify-between px-6 py-6  gap-6 items-center">
     <div class=" flex-1 "><h2 class="font-bold">Tableau de Bord</h2>
         <div class="flex gap-5  ">
-        <div class="flex justify-between bg-emerald-900 text-white font-bold items-center py-4 px-4 gap-5 flex-1">
+        <div class="bg-white rounded-xl border border-gray-200 shadow-sm font-bold flex items-center py-4 px-4 gap-5 flex-1">
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white text-xl shrink-0 bg-emerald-700/60">
             <i class="fa-sharp fa-solid fa-seedling"></i>
+        </div>
         <div class="text-sm">
         <p>Referances Actives</p>
         <p>35 especes</p>
         </div>
         </div>
-        <div class="bg-emerald-700/40 text-white font-bold flex justify-between  items-center py-4 px-4 gap-5 flex-1 ">
+        <div class="bg-white rounded-xl border border-gray-200 shadow-sm font-bold flex items-center py-4 px-4 gap-5 flex-1 ">
+            <div class="bg-teal-600/60 w-12 h-12 rounded-xl flex items-center justify-center text-white text-xl shrink-0">
             <i class="fa-solid fa-box-open"></i>
+        </div>
            <div class="text-sm">
             <p>Quantite Globale</p>
             <p>1248 unites</p>
            </div>
         </div>
-        <div class="bg-amber-800 text-white font-bold flex items-center justify-between py-4 px-4 gap-5 flex-1 ">
+        <div class="bg-white rounded-xl border border-gray-200 shadow-sm font-bold flex items-center py-4 px-4 gap-5 flex-1">
+            <div class="bg-amber-500/80 w-12 h-12 rounded-xl flex items-center justify-center text-white text-xl shrink-0">
             <i class="fa-solid fa-money-bill"></i>
+        </div>
             <div class="text-sm">
             <p>Valeur de l'inventaire</p>
             <p>84 520DH</p>
@@ -133,7 +139,7 @@
             </div>
         </div>
       
-        <div id="plante_cont" class="flex flex-wrap gap-6 mt-6">
+        <div id="plante_cont" class="grid grid-cols-5 gap-4 mt-6">
         
         </div>
     </section>
