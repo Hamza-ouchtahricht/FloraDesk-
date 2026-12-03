@@ -1,6 +1,11 @@
  export const total = document.querySelector("#total");
  export const quantite = document.querySelector("#quantite");
  export const total_actif = document.querySelector("#total_actif");
+ export const modal = document.querySelector("#modale");
+ export const button_ajoute = document.querySelector("#ajoute_plan");
+ export const button_close = document.querySelector("#fermer_modale");
+ export const button_annule = document.querySelector("#annuler_modale");
+
  
  
  
@@ -40,7 +45,13 @@
      supprime_button.className = "flex-1 py-1.5 rounded-lg text-sm font-medium cursor-pointer bg-red-50 border border-red-400 text-red-700 hover:bg-red-100"
      buttons.append(supprime_button);
      card.append(imag,title,category,prix,quantite,buttons);
-     
+     if(plant.quantity<5){
+        const red_point = document.createElement("div");
+        red_point.textContent = "Stock critique";
+        red_point.className = "bg-red-800  absolute  text-white  font-medium border border-red-400 rounded-lg"
+        card.append(red_point);
+        console.log("yes")
+     }
 
 
      return card;
@@ -77,3 +88,10 @@ export function clacule (plants){
 
 // had function lwla cadir create element l kola wahd ka objet hit array lkbria fiha bzf dyal les object 
 // mn b3d ndir wahd for of li ghadi dir loop 3la dik data kamla w tb93liha had create_cards 
+
+
+export function modal_open(){
+    modal.classList.toggle("hidden");
+
+}
+

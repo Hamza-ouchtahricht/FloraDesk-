@@ -7,7 +7,12 @@ import {total} from "./render.js"
 import {quantite} from "./render.js"
 import {clacule} from "./render.js"
 import{total_actif} from "./render.js"
+import { modal } from "./render.js"
+import { button_ajoute } from "./render.js"
+import {modal_open} from "./render.js"
 
+import{button_close} from "./render.js";
+import{button_annule} from "./render.js"
 
 
 
@@ -51,3 +56,9 @@ async function try_ () {
 
 try_ ();
 
+// modal open and close 
+
+
+button_ajoute.addEventListener("click",modal_open);
+button_close.addEventListener("click",modal_open);
+button_annule.addEventListener("click",modal_open)
