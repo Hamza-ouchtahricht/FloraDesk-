@@ -13,7 +13,10 @@ import {modal_open} from "./render.js"
 
 import{button_close} from "./render.js";
 import{button_annule} from "./render.js"
-
+import{isvalid_regex} from "./validation.js";
+ import{validation_regex} from "./validation.js";
+ import{button_submit} from "./render.js";
+ import{modal_form} from "./render.js";
 
 
 
@@ -61,4 +64,13 @@ try_ ();
 
 button_ajoute.addEventListener("click",modal_open);
 button_close.addEventListener("click",modal_open);
-button_annule.addEventListener("click",modal_open)
+button_annule.addEventListener("click",modal_open);
+modal_form.addEventListener("click",(e)=>{
+e.preventDefault();
+isvalid_regex();
+}
+
+)
+
+
+

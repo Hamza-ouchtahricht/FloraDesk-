@@ -9,6 +9,8 @@
     <script type="module" src="js/api.js"></script>
     <script type="module" src="js/main.js"></script>
     <script type="module" src="js/render.js"></script>
+    <script type="module" src="js/validation.js"></script>
+
 </head>
 <body class="bg-[#EBF3EC]">
     <header class="flex justify-between   shadow-sm py-4 px-4 items-center">
@@ -154,7 +156,7 @@
         <div>
             <label for="nom">Nom</label>
             <input id="nom" type="text" class="w-full border border-gray-800 rounded-md p-2">
-            <p class="text-red-500"></p>                       
+            <p class="text-red-500" id="errore_nom"></p>                       
              <!-- ankhli text content dyaha khawu hta nzido f js -->
         </div>
         <div>
@@ -195,7 +197,7 @@
             <div> 
                 <label for="prix">Prix (DH)</label>
                 <input id="prix" type="text" class="w-full border border-gray-800 rounded-md p-2">
-                 <p class="text-red-500"></p>
+                 <p id="errore_price" class="text-red-500"></p>
             </div>
         </div>
 
@@ -209,7 +211,7 @@
 
         <div class="flex justify-end gap-3 pt-2">
             <button type="button" id="annuler_modale" class="border border-emerald-700 text-emerald-700 px-4 py-2 rounded-md cursor-pointer">Annuler</button>
-            <button type="submit" class="bg-[#2e6f40] text-white px-4 py-2 rounded-md cursor-pointer">Ajouter</button>
+            <button type="submit" class="bg-[#2e6f40] text-white px-4 py-2 rounded-md cursor-pointer" id="button_submit">Ajouter</button>
         </div>
     </form>
 </div>

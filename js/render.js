@@ -5,8 +5,13 @@
  export const button_ajoute = document.querySelector("#ajoute_plan");
  export const button_close = document.querySelector("#fermer_modale");
  export const button_annule = document.querySelector("#annuler_modale");
-
- 
+ export const nom = document.querySelector("#nom");
+ export const errore_nom= document.querySelector("#errore_nom");
+ export const button_submit = document.querySelector("#button_submit");
+ export const modal_form = document.querySelector("#plant_form");
+ export const nom_scientifique = document.querySelector("#nom_scientifique");
+ export const prix = document.querySelector("#prix");
+ export const errore_price = document.querySelector("#errore_price");
  
  
  
