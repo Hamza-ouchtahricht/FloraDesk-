@@ -65,7 +65,7 @@ try_ ();
 button_ajoute.addEventListener("click",modal_open);
 button_close.addEventListener("click",modal_open);
 button_annule.addEventListener("click",modal_open);
-modal_form.addEventListener("click",(e)=>{
+modal_form.addEventListener("submit",(e)=>{
 e.preventDefault();
 isvalid_regex();
 }

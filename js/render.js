@@ -12,6 +12,12 @@
  export const nom_scientifique = document.querySelector("#nom_scientifique");
  export const prix = document.querySelector("#prix");
  export const errore_price = document.querySelector("#errore_price");
+ export const quantite_errore = document.querySelector("#quantite_errore");
+ export const quantite_input = document.querySelector("#quantite_input");
+ export const errore_nom_scientifique = document.querySelector("#errore_nom_scientifique");
+ export const image=document.querySelector("#image");
+ export const errore_pic = document.querySelector("#errore_pic");
+ 
  
  
  
