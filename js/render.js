@@ -17,6 +17,9 @@
  export const errore_nom_scientifique = document.querySelector("#errore_nom_scientifique");
  export const image=document.querySelector("#image");
  export const errore_pic = document.querySelector("#errore_pic");
+ export const exposition = document.querySelector("#exposition");
+ export const categorie = document.querySelector("#categorie");
+ 
  
  
  

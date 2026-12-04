@@ -18,6 +18,21 @@ import{isvalid_regex} from "./validation.js";
  import{button_submit} from "./render.js";
  import{modal_form} from "./render.js";
 
+ //
+ import{nom} from "./render.js";
+ import{errore_nom} from "./render.js"
+ import{nom_scientifique} from "./render.js"
+ import{prix} from "./render.js";
+ import{errore_price} from "./render.js";
+ import{quantite_input} from "./render.js";
+ import {quantite_errore} from "./render.js";
+ import{errore_nom_scientifique} from "./render.js";
+ import{image} from "./render.js";
+ import{errore_pic} from "./render.js";
+ import{exposition} from "./render.js"
+ import{categorie} from "./render.js"
+ import{add_one_palnt} from "./state.js"
+
 
 
 
@@ -36,14 +51,21 @@ async function try_ () {
         const data_ = await charger_plantes();
         add_to_plants(data_);
         console.log(get_plants().length); 
-        // for(let dat of data_){
-        //     let price = Number(dat.price);
-        //     let quantite = Number(dat.quantity);
-        //     let sali = price * quantite;
-        //     console.log(sali);
-        // } 
+        
        clacule(data_); // fnnction li drtha f render.js kathsb liya total w hta quantity 
-
+        const test = { 
+              category: "test",
+              exposition: "test",
+              id: 1,
+              image : "test",
+              name: "test",
+              price: 34,
+              quantity: "test",
+              scientificName: "test",
+       }
+      add_one_palnt(test);
+      console.log(data_.length);
+      console.log(data_);
      
         
     }
@@ -65,12 +87,24 @@ try_ ();
 button_ajoute.addEventListener("click",modal_open);
 button_close.addEventListener("click",modal_open);
 button_annule.addEventListener("click",modal_open);
-modal_form.addEventListener("submit",(e)=>{
-e.preventDefault();
-isvalid_regex();
-}
-
+      modal_form.addEventListener("submit",(e)=>{
+                            e.preventDefault();
+        if(!isvalid_regex()) return;
+       const plant = { 
+              category: categorie.value,
+              exposition: exposition.value,
+              id: Date.now(),
+              image : image.value.trim(),
+              name: nom.value.trim(),
+              price: prix.value.trim(),
+              quantity: quantite.value.trim(),
+              scientificName: nom_scientifique.value.trim(),
+       }
+       
+    }
 )
+
+
 
 
 
