@@ -39,31 +39,25 @@ import{isvalid_regex} from "./validation.js";
 
 async function plants_affiche() {
     const replay = await charger_plantes();
-    loop_cards(replay);
+    
+    
 
     
 }
 plants_affiche();
 
-
+const data_ = await charger_plantes()
+loop_cards(data_);
+                  // hadi knt hatha wst try db khrjtha hit khasni ndir edit 3la had daata ldakhl 
 async function try_ () {
     try{
-        const data_ = await charger_plantes();
+        
         add_to_plants(data_);
         console.log(get_plants().length); 
         
        clacule(data_); // fnnction li drtha f render.js kathsb liya total w hta quantity 
-        const test = { 
-              category: "test",
-              exposition: "test",
-              id: 1,
-              image : "test",
-              name: "test",
-              price: 34,
-              quantity: "test",
-              scientificName: "test",
-       }
-      add_one_palnt(test);
+      
+      ;
       console.log(data_.length);
       console.log(data_);
      
@@ -87,22 +81,38 @@ try_ ();
 button_ajoute.addEventListener("click",modal_open);
 button_close.addEventListener("click",modal_open);
 button_annule.addEventListener("click",modal_open);
-      modal_form.addEventListener("submit",(e)=>{
-                            e.preventDefault();
+modal_form.addEventListener("submit",(e)=>{
+         e.preventDefault();
         if(!isvalid_regex()) return;
        const plant = { 
               category: categorie.value,
               exposition: exposition.value,
               id: Date.now(),
-              image : image.value.trim(),
-              name: nom.value.trim(),
-              price: prix.value.trim(),
-              quantity: quantite.value.trim(),
-              scientificName: nom_scientifique.value.trim(),
+              image : image.value,
+              name: nom.value,
+              price: Number(prix.value),
+              quantity: Number(quantite_input.value),
+              scientificName: nom_scientifique.value,
+             
+         
        }
+       add_one_palnt(plant);
+       loop_cards(data_);
+        // kan3iyto 3la loop card bach tzad card jdida li zdna 
+       
+       console.log(data_.length);
+       
+      form.reset();   // had form.reset makhdamach hta rj3 liha w nchof malha 
        
     }
+    
 )
+
+//db khasni ndir modfier w supprime l data ila drt click 3la supprime tsuprima 
+//andir wahd add event lstner 3la card kamla li katzad 
+//wghadi ndir wahd target dyal closest suprimer button 
+//ila drt 3lih click dik card kolha thyd 
+
 
 
 
