@@ -32,34 +32,30 @@ import{isvalid_regex} from "./validation.js";
  import{exposition} from "./render.js"
  import{categorie} from "./render.js"
  import{add_one_palnt} from "./state.js"
+ import{modal_container} from "./render.js"
+ import  {delet_data} from "./state.js"
+ import {category_select} from "./render.js"
+ import { filter_par_categotie } from "./state.js"
 
 
 
 
 
-async function plants_affiche() {
-    const replay = await charger_plantes();
-    
-    
 
-    
-}
-plants_affiche();
-
-const data_ = await charger_plantes()
-loop_cards(data_);
+// loop_cards(data_);
                   // hadi knt hatha wst try db khrjtha hit khasni ndir edit 3la had daata ldakhl 
 async function try_ () {
     try{
-        
+        const data_ = await charger_plantes()
         add_to_plants(data_);
         console.log(get_plants().length); 
+        loop_cards(get_plants());
         
-       clacule(data_); // fnnction li drtha f render.js kathsb liya total w hta quantity 
+       clacule(get_plants()); // fnnction li drtha f render.js kathsb liya total w hta quantity 
       
       ;
-      console.log(data_.length);
-      console.log(data_);
+     
+      
      
         
     }
@@ -87,7 +83,7 @@ modal_form.addEventListener("submit",(e)=>{
        const plant = { 
               category: categorie.value,
               exposition: exposition.value,
-              id: Date.now(),
+              id:String(Date.now()),
               image : image.value,
               name: nom.value,
               price: Number(prix.value),
@@ -96,13 +92,16 @@ modal_form.addEventListener("submit",(e)=>{
              
          
        }
-       add_one_palnt(plant);
-       loop_cards(data_);
+       add_one_palnt(plant); /// add one plant hiya li kadir push 
+       loop_cards( get_plants());
         // kan3iyto 3la loop card bach tzad card jdida li zdna 
        
-       console.log(data_.length);
        
-      form.reset();   // had form.reset makhdamach hta rj3 liha w nchof malha 
+       
+      modal_form.reset();
+      clacule( get_plants());
+      modal_open();  
+
        
     }
     
@@ -112,7 +111,33 @@ modal_form.addEventListener("submit",(e)=>{
 //andir wahd add event lstner 3la card kamla li katzad 
 //wghadi ndir wahd target dyal closest suprimer button 
 //ila drt 3lih click dik card kolha thyd 
+console.log(modal_container);
+modal_container.addEventListener("click",(e)=>{
+  const target_card = e.target.closest("[data-id]") // closest katakhd selector dyal css 
+   if(!target_card)return;
+  if(e.target.closest(".supprime")){
+   const ask = confirm("Supprimer cette plante ?")
+   if(ask === false) return;
+    //  target_card.remove(modal_container) //had remove kadir Gha remove mn html ama data ba9ya 
+     delet_data(target_card.dataset.id)
+     console.log(target_card.dataset.id);
+     loop_cards(get_plants())
+      clacule(get_plants())
+  
+  }
+  //hna khasni ndir modifier hta hiya walakin khasni nsawb liha modal dyalha li ghadi thl fach ncliki 3liha 
+ }
 
+ )
+
+category_select.addEventListener("change",()=>{
+
+
+  const liste =  filter_par_categotie(category_select.value)
+  loop_cards(liste);
+  console.log(liste)
+}
+);
 
 
 

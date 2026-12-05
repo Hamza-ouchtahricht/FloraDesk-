@@ -19,20 +19,25 @@
  export const errore_pic = document.querySelector("#errore_pic");
  export const exposition = document.querySelector("#exposition");
  export const categorie = document.querySelector("#categorie");
+ export const modal_container = document.querySelector("#plante_cont");
+ export const category_select = document.querySelector("#category")
+
+
 
  
  
  
  
- // anjrb ndbl l plant b data_
- 
+
  export function create_cards(data_){
    
     const card = document.createElement("div");
-     card.className=" p-3 rounded-xl shadow border border-gray-200 flex flex-col justify-between"
+     card.className=" p-3 rounded-xl shadow border border-gray-200 flex flex-col justify-between "
+  
+    card.dataset.id = data_.id;
    
      const imag = document.createElement("img");
-     imag.src = data_.image;
+     imag.src = data_.image || "assets/images/aucent.jpg";
      imag.className = "w-full h-40 object-cover rounded-lg mb-3"
      const title = document.createElement("h2");
      title.className = "font-bold  mb-1";
@@ -45,7 +50,7 @@
      category.textContent = `Category :${data_.category}`;
      const exposition_ = document.createElement("p");
      exposition_.textContent = data_.exposition;
-     exposition.className = "text-sm text-gray-700";
+     exposition_.className = "text-sm text-gray-700";
 
 
      const prix = document.createElement("p");
@@ -66,19 +71,21 @@
      supprime_button.className = "flex-1 py-1.5 rounded-lg text-sm font-medium cursor-pointer bg-red-50 border border-red-400 text-red-700 hover:bg-red-100 supprime "
      buttons.append(supprime_button);
      card.append(imag,title,scientific_name,category,exposition_,prix,quantite,buttons);
-     if(data_.quantity<5){
+     if(data_.quantity<=5){
         const red_point = document.createElement("div");
         red_point.textContent = "Stock critique";
-        red_point.className = "bg-red-800  absolute  text-white  font-medium border border-red-400 rounded-lg"
+        red_point.className = "bg-red-800   absolute  text-white  font-medium border border-red-400 rounded-lg"
         card.append(red_point);
-        console.log("yes")
+        
      }
 
-
+  
      return card;
 
     
  }
+
+ 
  const container = document.querySelector("#plante_cont");
 
 export function loop_cards(data_){
@@ -86,11 +93,16 @@ export function loop_cards(data_){
     for(const plant of data_){
         const card_create =  create_cards(plant);
         container.append(card_create);
+   
+        
 
-
-    }
+        
     
+  
 }
+
+}
+ 
 
 export function clacule (plants){
       let capital = plants.reduce((sum,product) => sum + Number(product.price * product.quantity),0);
