@@ -20,7 +20,14 @@
  export const exposition = document.querySelector("#exposition");
  export const categorie = document.querySelector("#categorie");
  export const modal_container = document.querySelector("#plante_cont");
- export const category_select = document.querySelector("#category")
+ export const category_select = document.querySelector("#category");
+ export const search_input = document.querySelector("#search_input");
+ export const ville = document.querySelector("#ville");
+ export const celvin = document.querySelector("#celvin");
+ export const speed = document.querySelector("#speed");
+ export const precipit = document.querySelector("#precipit");
+
+
 
 
 
@@ -127,4 +134,10 @@ export function modal_open(){
     modal.classList.toggle("hidden");
 
 }
+
+ 
+
+
+ 
+      
 

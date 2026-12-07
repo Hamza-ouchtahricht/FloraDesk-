@@ -21,7 +21,7 @@ export function delet_data (id){
     plan.id != id)
       
 }
-
+// function dyal filter kahsni ndir fiha liste ka tablue jdid ndir mno filter l data bla man9is data li khdam biha 
 export function filter_par_categotie(categorie){
     if(categorie === "all"){
         return plants;
@@ -38,4 +38,5 @@ export function filter_par_categotie(categorie){
      return liste ;
    
 }
+
 

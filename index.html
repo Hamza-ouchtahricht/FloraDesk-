@@ -24,7 +24,7 @@
        
         <div>
             <p class="  font-bold">
-                Lundi 30 Novembre 2026
+               
             </p>
         </div>
 
@@ -39,7 +39,7 @@
         </div>
         <div class="text-sm">
         <p>Referances Actives</p>
-        <p id="total_actif">35 especes</p>
+        <p id="total_actif"></p>
         </div>
         </div>
         <div class="bg-white rounded-xl border border-gray-200 shadow-sm font-bold flex items-center py-4 px-4 gap-5 flex-1 ">
@@ -48,7 +48,7 @@
         </div>
            <div class="text-sm">
             <p>Quantite Globale</p>
-            <p id="quantite">1248 unites</p>
+            <p id="quantite"></p>
            </div>
         </div>
         <div class="bg-white rounded-xl border border-gray-200 shadow-sm font-bold flex items-center py-4 px-4 gap-5 flex-1">
@@ -57,7 +57,7 @@
         </div>
             <div class="text-sm">
             <p>Valeur de l'inventaire</p>
-            <p id="total">84 520DH</p>
+            <p id="total"></p>
             </div>
         </div>
         </div>
@@ -70,23 +70,23 @@
                 <label for="ville" class="text-sm font-medium text-gray-600 mb-1">Ville</label>
                 <select name="ville" id="ville" class="w-full border border-gray-300 rounded-lg p-2 text-slate-700 bg-gray-50">
                     <option value="">Choisir une ville</option>
-                    <option value="agadir">Agadir</option>
-                    <option value="marrakech">Marrakech</option>
-                    <option value="rabat">Rabat</option>
-                    <option value="safi">Safi</option> 
-                    <option value="fes">Fès</option>
-                    <option value="meknes">Meknès</option>
-                    <option value="oujda">Oujda</option>
-                    <option value="tetouan">Tétouan</option>
-                    <option value="essaouira">Essaouira</option>
-                    <option value="tanger">Tanger</option>
+                    <option value="latitude=30.43&longitude=-9.60">Agadir</option>
+                    <option value="latitude=31.63&longitude=-7.98">Marrakech</option>
+                    <option value="latitude=34.02&longitude=-6.84">Rabat</option>
+                    <option value="latitude=32.30&longitude=-9.24">Safi</option> 
+                    <option value="latitude=34.03&longitude=-5.00">Fès</option>
+                    <option value="latitude=33.89&longitude=-5.55">Meknès</option>
+                    <option value="latitude=34.69&longitude=-1.91">Oujda</option>
+                    <option value="latitude=35.58&longitude=-5.37">Tétouan</option>
+                    <option value="latitude=31.51&longitude=-9.76">Essaouira</option>
+                    <option value="latitude=35.76&longitude=-5.83">Tanger</option>
                 </select>
             </div>
 
             <div class="space-y-2 text-gray-700 border-t border-gray-100 pt-4">
-                <p class="text-3xl font-bold text-emerald-900">19°C</p>
-                <p class="text-sm font-medium">Vent : 15 km/h</p>
-                <p class="text-sm font-medium">Précipitations : 10%</p>
+                <p class="text-3xl font-bold text-emerald-900" id="celvin">19°C</p>
+                <p class="text-sm font-medium" id="speed">Vent : 15 km/h</p>
+                <p class="text-sm font-medium" id="precipit">Précipitations : 10%</p>
             </div>
         </div>
 
@@ -125,12 +125,14 @@
                 
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-arrow-right-arrow-left rotate-90 text-gray-800 text-xs"></i>
-                    <label for="filter" class="text-sm font-bold text-gray-700">Trier par :</label>
-                    <select id="filter" class="bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-800 focus:outline-none">
+                    <label for="sort" class="text-sm font-bold text-gray-700">Trier par :</label>
+                    <select id="sort" class="bg-white border border-gray-300 rounded-lg px-3 py-2 text-sm text-gray-800 focus:outline-none">
                         <option value="quantite_croissante">Quantité croissante</option>
                         <option value="quantite_decroissante">Quantité décroissante</option>
                         <option value="prix_croissant">Prix croissant</option>
                         <option value="Prix_décroissant">Prix décroissant</option>
+                         <option value="nom_az">Nom (A-Z)</option>
+                         <option value="nom_za">Nom (Z-A)</option>
                     </select>
                 </div>
 
