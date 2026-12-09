@@ -6,66 +6,57 @@
     <title>FloraDesk</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-    <script type="module" src="js/api.js"></script>
-    <script type="module" src="js/main.js"></script>
-    <script type="module" src="js/render.js"></script>
-    <script type="module" src="js/validation.js"></script>
-
+    <script type="module" src="main.js"></script>
 </head>
-<body class="bg-[#EBF3EC]">
-    <header class="flex justify-between   shadow-sm py-4 px-4 items-center">
+<body class="bg-[#EBF3EC] overflow-x-hidden">
+    <header class="flex justify-between shadow-sm py-4 px-4 md:px-6 items-center">
         <div class="titre flex">
-        <img src="/assets/images/logo.png" alt="logo" class="w-12 h-12">
-        <div>
-        <h1 class="font-sans tracking-tight font-bold text-2xl ">FloraDesk</h1>
-        <p class="text-sm font-bold">Gestion de l'Inventaire Quotidlen</p>
-        </div> 
-        </div>
-       
-        <div>
-            <p class="  font-bold">
-               
-            </p>
-        </div>
-
-
-    </header>
-<section class="flex justify-between px-6 py-6  gap-6 items-center">
-    <div class=" flex-1 "><h2 class="font-bold">Tableau de Bord</h2>
-        <div class="flex gap-5  ">
-        <div class="bg-white rounded-xl border border-gray-200 shadow-sm font-bold flex items-center py-4 px-4 gap-5 flex-1">
-            <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white text-xl shrink-0 bg-emerald-700/60">
-            <i class="fa-sharp fa-solid fa-seedling"></i>
-        </div>
-        <div class="text-sm">
-        <p>Referances Actives</p>
-        <p id="total_actif"></p>
-        </div>
-        </div>
-        <div class="bg-white rounded-xl border border-gray-200 shadow-sm font-bold flex items-center py-4 px-4 gap-5 flex-1 ">
-            <div class="bg-teal-600/60 w-12 h-12 rounded-xl flex items-center justify-center text-white text-xl shrink-0">
-            <i class="fa-solid fa-box-open"></i>
-        </div>
-           <div class="text-sm">
-            <p>Quantite Globale</p>
-            <p id="quantite"></p>
-           </div>
-        </div>
-        <div class="bg-white rounded-xl border border-gray-200 shadow-sm font-bold flex items-center py-4 px-4 gap-5 flex-1">
-            <div class="bg-amber-500/80 w-12 h-12 rounded-xl flex items-center justify-center text-white text-xl shrink-0">
-            <i class="fa-solid fa-money-bill"></i>
-        </div>
-            <div class="text-sm">
-            <p>Valeur de l'inventaire</p>
-            <p id="total"></p>
+            <img src="/assets/images/logo.png" alt="logo" class="w-12 h-12">
+            <div>
+                <h1 class="font-sans tracking-tight font-bold text-2xl">FloraDesk</h1>
+                <p class="text-sm font-bold">Gestion de l'Inventaire Quotidien</p>
             </div>
         </div>
+        <div>
+            <p class="font-bold"></p>
         </div>
+    </header>
 
-   </div>
-   <div class="bg-white w-80 rounded-xl border border-gray-200 p-5 shadow-sm">
+    <section class="flex flex-col lg:flex-row justify-between px-4 md:px-6 py-6 gap-6 lg:items-center">
+        <div class="flex-1 w-full">
+            <h2 class="font-bold mb-3">Tableau de Bord</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div class="bg-white rounded-xl border border-gray-200 shadow-sm font-bold flex items-center py-4 px-4 gap-5">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white text-xl shrink-0 bg-emerald-700/60">
+                        <i class="fa-sharp fa-solid fa-seedling"></i>
+                    </div>
+                    <div class="text-sm">
+                        <p>Referances Actives</p>
+                        <p id="total_actif"></p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl border border-gray-200 shadow-sm font-bold flex items-center py-4 px-4 gap-5">
+                    <div class="bg-teal-600/60 w-12 h-12 rounded-xl flex items-center justify-center text-white text-xl shrink-0">
+                        <i class="fa-solid fa-box-open"></i>
+                    </div>
+                    <div class="text-sm">
+                        <p>Quantite Globale</p>
+                        <p id="quantite"></p>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl border border-gray-200 shadow-sm font-bold flex items-center py-4 px-4 gap-5">
+                    <div class="bg-amber-500/80 w-12 h-12 rounded-xl flex items-center justify-center text-white text-xl shrink-0">
+                        <i class="fa-solid fa-money-bill"></i>
+                    </div>
+                    <div class="text-sm">
+                        <p>Valeur de l'inventaire</p>
+                        <p id="total"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-white w-full lg:w-80 rounded-xl border border-gray-200 p-5 shadow-sm">
             <h2 class="text-lg font-bold text-gray-800 mb-4">Météo de la Ferme</h2>
-            
             <div class="mb-4">
                 <label for="ville" class="text-sm font-medium text-gray-600 mb-1">Ville</label>
                 <select name="ville" id="ville" class="w-full border border-gray-300 rounded-lg p-2 text-slate-700 bg-gray-50">
@@ -73,7 +64,7 @@
                     <option value="latitude=30.43&longitude=-9.60">Agadir</option>
                     <option value="latitude=31.63&longitude=-7.98">Marrakech</option>
                     <option value="latitude=34.02&longitude=-6.84">Rabat</option>
-                    <option value="latitude=32.30&longitude=-9.24">Safi</option> 
+                    <option value="latitude=32.30&longitude=-9.24">Safi</option>
                     <option value="latitude=34.03&longitude=-5.00">Fès</option>
                     <option value="latitude=33.89&longitude=-5.55">Meknès</option>
                     <option value="latitude=34.69&longitude=-1.91">Oujda</option>
@@ -82,31 +73,23 @@
                     <option value="latitude=35.76&longitude=-5.83">Tanger</option>
                 </select>
             </div>
-
             <div class="space-y-2 text-gray-700 border-t border-gray-100 pt-4">
-                <p class="text-3xl font-bold text-emerald-900" id="celvin">19°C</p>
-                <p class="text-sm font-medium" id="speed">Vent : 15 km/h</p>
-                <p class="text-sm font-medium" id="precipit">Précipitations : 10%</p>
+                <p class="text-3xl font-bold text-emerald-900" id="celvin"></p>
+                <p class="text-sm font-medium" id="speed"></p>
+                <p class="text-sm font-medium" id="precipit"></p>
             </div>
         </div>
+    </section>
 
-</section>
-
-    <section class="px-6 mt-2">
+    <section class="px-4 md:px-6 mt-2">
         <div class="flex flex-wrap items-center justify-between gap-4 py-3">
-            
             <div class="flex flex-wrap items-center gap-4 flex-1">
-                
-                <div class="relative flex-1 min-w-[260px] max-w-md">
-                    
-                    <input 
-                        type="text" 
-                        id="search_input"
-                        placeholder="Rechercher par nom ou scientifique..." 
-                        class="w-full bg-white border border-gray-300 rounded-lg pl-9 pr-4 py-2 text-sm text-gray-700 focus:outline-none focus:border-emerald-700"
-                    >
-                </div>
-
+                <div class="relative flex-1 min-w-[200px] max-w-md">
+                    <input type="text" id="search_input" placeholder="Rechercher par nom ou scientifique..."
+                        class="w-full bg-white border border-gray-300 rounded-lg pl-9 pr-4 py-2 text-sm text-gray-700 focus:outline-none focus:border-emerald-700">
+                        <p id="no_results" class="hidden text-red-500 text-sm mt-1 font-medium">Aucune plante trouvée</p>
+     
+                 </div>
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-folder text-gray-800 text-sm"></i>
                     <label for="category" class="text-sm font-bold text-gray-700">Catégorie :</label>
@@ -116,13 +99,12 @@
                         <option value="Plante d'intérieur">Plante d'intérieur</option>
                         <option value="Arbre fruitier">Arbre fruitier</option>
                         <option value="Succulente">Succulente</option>
-                     <option value="Plante ornementale">Plante ornementale</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
                     </select>
-
+                </div>
             </div>
 
             <div class="flex flex-wrap items-center gap-4">
-                
                 <div class="flex items-center gap-2">
                     <i class="fa-solid fa-arrow-right-arrow-left rotate-90 text-gray-800 text-xs"></i>
                     <label for="sort" class="text-sm font-bold text-gray-700">Trier par :</label>
@@ -131,95 +113,80 @@
                         <option value="quantite_decroissante">Quantité décroissante</option>
                         <option value="prix_croissant">Prix croissant</option>
                         <option value="Prix_décroissant">Prix décroissant</option>
-                         <option value="nom_az">Nom (A-Z)</option>
-                         <option value="nom_za">Nom (Z-A)</option>
+                        <option value="nom_az">Nom (A-Z)</option>
+                        <option value="nom_za">Nom (Z-A)</option>
                     </select>
                 </div>
-
                 <button id="ajoute_plan" class="bg-[#2e6f40] hover:bg-[#245832] text-white font-medium text-sm px-4 py-2 rounded-lg flex items-center gap-2 shadow-sm cursor-pointer transition">
                     <i class="fa-solid fa-plus"></i>
                     <span>Ajouter une plante</span>
                 </button>
-
             </div>
         </div>
-      
-        <div id="plante_cont" class="grid grid-cols-5 gap-4 mt-6">
-        
-        </div>
+        <div id="plante_cont" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 mt-6"></div>
     </section>
+    <div id="modale" class="hidden fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[calc(100%-2rem)] sm:w-[28rem] max-w-md max-h-[90vh] overflow-y-auto bg-white rounded-xl shadow-xl p-4 sm:p-6 z-50">
+        <div class="flex justify-between items-center mb-4">
+            <h3 class="text-xl font-bold">Ajouter la plante</h3>
+            <button type="button" id="fermer_modale" aria-label="Fermer" class="font-bold text-lg cursor-pointer">X</button>
+        </div>
 
-<div id="modale" class=" hidden absolute top-12 left-1/2 -translate-x-1/2 w-[28rem] bg-white rounded-xl shadow-xl p-6 z-50">
-    <div class="flex justify-between items-center mb-4">
-        <h3 class="text-xl font-bold">Ajouter la plante</h3>
-        <button type="button" id="fermer_modale" aria-label="Fermer" class="font-bold text-lg cursor-pointer">X</button>
+        <form id="plant_form" class="text-sm">
+            <div>
+                <label for="nom">Nom</label>
+                <input id="nom" type="text" class="w-full border border-gray-800 rounded-md p-2">
+                <p class="text-red-500" id="errore_nom"></p>
+            </div>
+            <div>
+                <label for="nom_scientifique">Nom scientifique</label>
+                <input id="nom_scientifique" type="text" class="w-full border border-gray-800 rounded-md p-2">
+                <p class="text-red-500" id="errore_nom_scientifique"></p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="categorie">Catégorie</label>
+                    <select id="categorie" class="w-full border border-gray-800 rounded-md p-2">
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
+                </div>
+                <div>
+                    <label for="exposition">Exposition</label>
+                    <select id="exposition" class="w-full border border-gray-800 rounded-md p-2">
+                        <option value="Plein soleil">Plein soleil</option>
+                        <option value="Mi-ombre">Mi-ombre</option>
+                        <option value="Ombre">Ombre</option>
+                        <option value="Lumière indirecte">Lumière indirecte</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                    <label for="quantite_input">Quantité</label>
+                    <input id="quantite_input" type="text" class="w-full border border-gray-800 rounded-md p-2">
+                    <p id="quantite_errore" class="text-red-500"></p>
+                </div>
+                <div>
+                    <label for="prix">Prix (DH)</label>
+                    <input id="prix" type="text" class="w-full border border-gray-800 rounded-md p-2">
+                    <p id="errore_price" class="text-red-500"></p>
+                </div>
+            </div>
+
+            <div>
+                <label for="image">URL image</label>
+                <input id="image" type="text" class="w-full border border-gray-800 rounded-md p-2">
+                <p class="text-red-500" id="errore_pic"></p>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-2">
+                <button type="button" id="annuler_modale" class="border border-emerald-700 text-emerald-700 px-4 py-2 rounded-md cursor-pointer">Annuler</button>
+                <button type="submit" class="bg-[#2e6f40] text-white px-4 py-2 rounded-md cursor-pointer" id="button_submit">Ajouter</button>
+            </div>
+        </form>
     </div>
-
-    <form id="plant_form" class="text-sm">
-        <div>
-            <label for="nom">Nom</label>
-            <input id="nom" type="text" class="w-full border border-gray-800 rounded-md p-2">
-            <p class="text-red-500" id="errore_nom"></p>                       
-             <!-- ankhli text content dyaha khawu hta nzido f js -->
-        </div>
-        <div>
-            <label for="nom_scientifique">Nom scientifique</label>
-            <input id="nom_scientifique" type="text" class="w-full border border-gray-800 rounded-md p-2">
-            <p class="text-red-500" id="errore_nom_scientifique"></p> 
-            <!-- ankhli text content dyaha khawu hta nzido f js  -->
-        </div>
-
-        <div class="grid grid-cols-2 gap-4">
-            <div>
-                <label for="categorie">Catégorie</label>
-                <select id="categorie" class="w-full border border-gray-800 rounded-md p-2">
-                    <option value="Aromatique">Aromatique</option>
-                    <option value="Plante d'intérieur">Plante d'intérieur</option>
-                    <option value="Arbre fruitier">Arbre fruitier</option>
-                    <option value="Succulente">Succulente</option>
-                    <option value="Plante ornementale">Plante ornementale</option>
-                </select>
-            </div>
-            <div>
-                <label for="exposition">Exposition</label>
-                <select id="exposition" class="w-full border border-gray-800 rounded-md p-2">
-                    <option value="Plein soleil">Plein soleil</option>
-                    <option value= "Mi-ombre">Mi-ombre</option>
-                    <option value="Ombre">Ombre</option>
-                    <option value="Lumière indirecte">Lumière indirecte</option>
-                </select>
-            </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-4">
-            <div>
-                <label for="quantite_input">Quantité</label>
-                <input id="quantite_input" type="text" class="w-full border border-gray-800 rounded-md p-2">
-                 <p id="quantite_errore" class="text-red-500"></p>
-            </div>
-            <div> 
-                <label for="prix">Prix (DH)</label>
-                <input id="prix" type="text" class="w-full border border-gray-800 rounded-md p-2">
-                 <p id="errore_price" class="text-red-500"></p>
-            </div>
-        </div>
-
-        <div>
-            <label for="image">URL image</label>
-            <input id="image" type="text" class="w-full border border-gray-800 rounded-md p-2">
-            <p class="text-red-500" id="errore_pic"></p>
-            
-            
-        </div>
-
-        <div class="flex justify-end gap-3 pt-2">
-            <button type="button" id="annuler_modale" class="border border-emerald-700 text-emerald-700 px-4 py-2 rounded-md cursor-pointer">Annuler</button>
-            <button type="submit" class="bg-[#2e6f40] text-white px-4 py-2 rounded-md cursor-pointer" id="button_submit">Ajouter</button>
-        </div>
-    </form>
-
-</div>
-
-
 </body>
 </html>

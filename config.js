@@ -1,0 +1,31 @@
+
+export const total = document.querySelector("#total");
+export const quantite = document.querySelector("#quantite");
+export const total_actif = document.querySelector("#total_actif");
+export const modal = document.querySelector("#modale");
+export const button_ajoute = document.querySelector("#ajoute_plan");
+export const button_close = document.querySelector("#fermer_modale");
+export const button_annule = document.querySelector("#annuler_modale");
+export const nom = document.querySelector("#nom");
+export const errore_nom = document.querySelector("#errore_nom");
+export const button_submit = document.querySelector("#button_submit");
+export const modal_form = document.querySelector("#plant_form");
+export const nom_scientifique = document.querySelector("#nom_scientifique");
+export const prix = document.querySelector("#prix");
+export const errore_price = document.querySelector("#errore_price");
+export const quantite_errore = document.querySelector("#quantite_errore");
+export const quantite_input = document.querySelector("#quantite_input");
+export const errore_nom_scientifique = document.querySelector("#errore_nom_scientifique");
+export const image = document.querySelector("#image");
+export const errore_pic = document.querySelector("#errore_pic");
+export const exposition = document.querySelector("#exposition");
+export const categorie = document.querySelector("#categorie");
+export const modal_container = document.querySelector("#plante_cont");
+export const category_select = document.querySelector("#category");
+export const search_input = document.querySelector("#search_input");
+export const ville = document.querySelector("#ville");
+export const celvin = document.querySelector("#celvin");
+export const speed = document.querySelector("#speed");
+export const precipit = document.querySelector("#precipit");
+export const no_results = document.querySelector("#no_results");
+
